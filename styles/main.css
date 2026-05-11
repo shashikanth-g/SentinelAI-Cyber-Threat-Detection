@@ -1,0 +1,188 @@
+/* ===========================================================
+   SentinelAI - Absolute Cinematic Masterpiece v8.6 (Glow Patch)
+   =========================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+    --bg-deep:        #010103;
+    --bg-surface:     #050508;
+    --bg-card:        rgba(8, 8, 12, 0.96);
+    --bg-glass:       rgba(255, 255, 255, 0.02);
+    
+    --border-subtle:  rgba(255, 255, 255, 0.05);
+    --border-bright:  rgba(255, 255, 255, 0.15);
+    --border-neon:    rgba(0, 229, 255, 0.4);
+
+    --neon-red:       #ff1744;
+    --neon-green:     #00e676;
+    --neon-cyan:      #00e5ff;
+    --neon-amber:     #ffab00;
+    --neon-orange:    #ff6d00;
+    
+    --glow-cyan:      rgba(0, 229, 255, 0.7);
+    --glow-red:       rgba(255, 23, 68, 0.7);
+    
+    --font-sans:      'Outfit', sans-serif;
+    --font-mono:      'JetBrains Mono', monospace;
+
+    --radius-sm:      4px;
+    --radius-md:      12px;
+    --radius-lg:      32px;
+}
+
+/* ── Core Layout ── */
+html, body, [data-testid="stAppViewContainer"], .stApp {
+    background: var(--bg-deep) !important;
+    color: #f8fafc !important;
+    font-family: var(--font-sans) !important;
+    line-height: 1.5;
+}
+
+/* ── Moving Cyber Grid Backdrop ── */
+.stApp::before {
+    content: "";
+    position: fixed;
+    top: -50%; left: -50%; width: 200%; height: 200%;
+    background-image: 
+        linear-gradient(rgba(0, 229, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: -1;
+    transform: perspective(1000px) rotateX(60deg);
+    mask-image: radial-gradient(circle at 50% 50%, black 20%, transparent 70%);
+    opacity: 0.5;
+    animation: grid-scroll 120s linear infinite;
+}
+
+@keyframes grid-scroll { from { background-position: 0 0; } to { background-position: 0 1000px; } }
+
+/* ── Global Cinematic Lighting ── */
+.stApp::after {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at 50% 0%, rgba(0, 229, 255, 0.08) 0%, transparent 60%);
+    pointer-events: none; z-index: 999;
+}
+
+/* ── Holographic Alert Stream ── */
+.ticker-container {
+    width: 100%; height: 50px; background: rgba(5,5,8,0.9);
+    border-bottom: 1px solid var(--border-subtle); display: flex; align-items: center;
+    overflow: hidden; white-space: nowrap; position: sticky; top: 0; z-index: 9999;
+    backdrop-filter: blur(15px); box-shadow: 0 4px 30px rgba(0,0,0,0.8);
+}
+.ticker-wrap { display: flex; animation: ticker-scroll 60s linear infinite; }
+.ticker-item { display: inline-flex; align-items: center; gap: 15px; padding: 0 40px; font-family: var(--font-mono); font-size: 0.8rem; }
+.alert-capsule {
+    display: flex; align-items: center; gap: 10px; padding: 6px 16px;
+    background: rgba(255,255,255,0.04); border: 1px solid var(--border-bright);
+    border-radius: 6px; font-weight: 800; color: #fff;
+}
+.alert-dot { width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 12px currentColor; animation: pulse-soft 1s infinite; }
+@keyframes ticker-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ── Radar System ── */
+.radar-container { position: relative; width: 300px; height: 300px; display: flex; align-items: center; justify-content: center; }
+.radar-bloom {
+    position: absolute; width: 380px; height: 380px;
+    background: radial-gradient(circle, var(--glow-cyan) 0%, transparent 75%);
+    opacity: 0.3; filter: blur(60px); animation: bloom-pulse 6s infinite ease-in-out;
+}
+.radar-base {
+    position: absolute; width: 100%; height: 100%; border-radius: 50%;
+    border: 1px solid rgba(0, 229, 255, 0.25);
+    background: radial-gradient(circle, rgba(0,229,255,0.1) 0%, transparent 85%);
+}
+.radar-sweep {
+    position: absolute; width: 100%; height: 100%; border-radius: 50%;
+    background: conic-gradient(from 0deg, transparent 50deg, var(--neon-cyan) 360deg);
+    mask-image: radial-gradient(circle at 50% 50%, black 30%, transparent 100%);
+    animation: radar-spin 3s linear infinite; opacity: 0.6;
+}
+.radar-core {
+    position: absolute; width: 18px; height: 18px; background: #fff; border-radius: 50%;
+    box-shadow: 0 0 25px #fff, 0 0 50px var(--neon-cyan);
+    animation: core-pulse 2s infinite ease-in-out;
+}
+@keyframes radar-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* ── Cinematic Hero ── */
+.hero-banner {
+    position: relative; display: flex; justify-content: space-between; align-items: center;
+    padding: 4rem; background: rgba(5, 5, 8, 0.5);
+    border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);
+    margin-bottom: 3rem; overflow: hidden;
+}
+
+/* ── KPI Widgets ── */
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-bottom: 3rem; }
+.kpi-widget {
+    background: var(--bg-card); border: 1px solid var(--border-subtle);
+    border-top: 3px solid var(--accent-color); padding: 2rem;
+    border-radius: var(--radius-md); box-shadow: 0 0 30px rgba(0, 229, 255, 0.1);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.kpi-widget:hover { transform: translateY(-10px); border-color: var(--accent-color); box-shadow: 0 20px 60px rgba(0,0,0,1); }
+
+/* ── Panel Cards [Restored & Enhanced Glow] ── */
+.panel-card, .forensic-card {
+    background: var(--bg-card); border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md); padding: 1.75rem;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.9);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative; overflow: hidden;
+}
+
+.panel-card::before, .panel-card::after {
+    content: ""; position: absolute; width: 12px; height: 12px;
+    border-color: var(--border-bright); border-style: solid; opacity: 0.3;
+    transition: 0.5s;
+}
+.panel-card::before { top: 12px; left: 12px; border-width: 1px 0 0 1px; }
+.panel-card::after { bottom: 12px; right: 12px; border-width: 0 1px 1px 0; }
+
+.panel-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: var(--neon-cyan);
+    box-shadow: 0 25px 70px rgba(0,0,0,1), 0 0 30px var(--glow-cyan);
+}
+.panel-card:hover::before, .panel-card:hover::after {
+    opacity: 1; border-color: var(--neon-cyan); width: 25px; height: 25px;
+}
+
+/* ── Identity Node Specific Glow ── */
+.identity-node-hover:hover {
+    border-color: var(--accent-color) !important;
+    box-shadow: 0 25px 80px rgba(0,0,0,1), 0 0 40px var(--glow-color) !important;
+}
+
+.forensic-card .identity-scan-bar { width: 100%; height: 1px; background: var(--neon-cyan); position: absolute; top: 0; left: 0; animation: identity-scan 4s linear infinite; opacity: 0.4; }
+@keyframes identity-scan { 0% { top: 0; } 100% { top: 100%; } }
+
+.intel-log {
+    font-family: var(--font-mono); font-size: 0.9rem; line-height: 1.8; margin-bottom: 12px;
+    padding: 10px 15px; border-radius: 6px; border-left: 4px solid var(--border-subtle);
+}
+.intel-log span { color: var(--neon-cyan); font-weight: 800; margin-right: 15px; }
+
+/* ── Sidebar Hover Glow ── */
+[data-testid="stSidebarNav"] li div:hover {
+    background: rgba(0, 229, 255, 0.08) !important;
+    border-right: 4px solid var(--neon-cyan);
+}
+
+/* ── World Map Tooltip ── */
+.hoverlayer .hoverlabel rect { fill: rgba(5, 5, 10, 0.95) !important; stroke: var(--neon-cyan) !important; stroke-width: 1px !important; rx: 8px !important; }
+.hoverlayer .hovertext text { font-family: var(--font-sans) !important; fill: #fff !important; font-size: 13px !important; }
+
+/* ── Particles ── */
+.floating-dot {
+    position: absolute; width: 5px; height: 5px; border-radius: 50%; pointer-events: none;
+    animation: float-neural 10s infinite ease-in-out;
+}
+@keyframes float-neural { 0%, 100% { transform: translate(0, 0); opacity: 0.2; } 50% { transform: translate(30px, -30px); opacity: 0.6; } }
+
+/* ── Status Indicator ── */
+.dot-live { width: 12px; height: 12px; border-radius: 50%; box-shadow: 0 0 15px currentColor, 0 0 30px currentColor; animation: pulse-soft 1.5s infinite; }
+@keyframes pulse-soft { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.8); } }
